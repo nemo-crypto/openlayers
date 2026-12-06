@@ -16,6 +16,10 @@ OpenLayers 10 + TypeScript Web GIS tutorial with offline maps, drawing, editing,
 - [地图实践课程](docs/learning-path.md)
 <!-- END project-discovery -->
 
+## 第一次动手
+
+启动后先用默认离线底图完成「画一个范围 → 导出 GeoJSON → 清空 → 导入」的练习。导入成功后应能看到同一图形。若图形导入后不在视野内，先核对 GeoJSON 经度、纬度顺序和地图投影。[学习路线](docs/learning-path.md)
+
 ## 快速开始
 
 Node.js 22.12+，推荐 Node 24。
