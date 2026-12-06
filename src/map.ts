@@ -33,11 +33,23 @@ export function createMap(target: HTMLElement, events: { change: () => void; sel
   }
  }
  blocks.push({ type: 'Feature', properties: { kind: 'river' }, geometry: { type: 'LineString', coordinates: [[121.473,31.212],[121.471,31.219],[121.475,31.227],[121.476,31.234],[121.480,31.243]] } });
- const background = new VectorLayer({ source: new VectorSource({ features: format.readFeatures({ type: 'FeatureCollection', features: blocks }, { featureProjection: 'EPSG:3857' }) }), style: (f) => {
-  const kind = f.get('kind');
-  if (kind === 'river') return new Style({ stroke: new Stroke({ color: '#b3d2d0', width: 25 }) });
-  return new Style({ fill: new Fill({ color: kind === 'park' ? '#cadfc3' : kind === 'building' ? '#d9ded2' : '#e9eadd' }), stroke: new Stroke({ color: kind === 'building' ? '#ccd3c6' : '#dee2d5', width: 1 }) });
- } });
+ const riverStyle = new Style({ stroke: new Stroke({ color: '#b3d2d0', width: 25 }) });
+ const parkStyle = new Style({ fill: new Fill({ color: '#cadfc3' }), stroke: new Stroke({ color: '#dee2d5', width: 1 }) });
+ const buildingStyle = new Style({ fill: new Fill({ color: '#d9ded2' }), stroke: new Stroke({ color: '#ccd3c6', width: 1 }) });
+ const blockStyle = new Style({ fill: new Fill({ color: '#e9eadd' }), stroke: new Stroke({ color: '#dee2d5', width: 1 }) });
+ const background = new VectorLayer({
+  source: new VectorSource({
+   features: format.readFeatures({ type: 'FeatureCollection', features: blocks }, { featureProjection: 'EPSG:3857' }),
+  }),
+  style: (feature) => {
+   switch (feature.get('kind')) {
+    case 'river': return riverStyle;
+    case 'park': return parkStyle;
+    case 'building': return buildingStyle;
+    default: return blockStyle;
+   }
+  },
+ });
  const osm = new OSM(); const online = new TileLayer({ source: osm, visible: false }); osm.on('tileloaderror', events.tileError);
  const map = new Map({ target, layers: [background, online, features], controls: defaultControls({ attributionOptions: { collapsible: false } }).extend([new ScaleLine()]), view: new View({ center: fromLonLat([121.473, 31.230]), zoom: 15, minZoom: 2, maxZoom: 20 }) });
  // 使用即时 click，避免绘制结束后延迟的 singleclick 清除列表中刚选中的要素。
