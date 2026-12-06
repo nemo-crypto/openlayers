@@ -18,7 +18,25 @@ OpenLayers 10 + TypeScript Web GIS tutorial with offline maps, drawing, editing,
 
 ## 第一次动手
 
-启动后先用默认离线底图完成「画一个范围 → 导出 GeoJSON → 清空 → 导入」的练习。导入成功后应能看到同一图形。若图形导入后不在视野内，先核对 GeoJSON 经度、纬度顺序和地图投影。[学习路线](docs/learning-path.md)
+1. 启动后点击「标注点」，在地图上加一个标记，给它重命名并导出 GeoJSON。清空图层后导入文件，核对名称和要素数量。
+2. 如果导入后找不到标记，核对坐标顺序是否为经度、纬度，再查看是否使用了导出流程对应的 WGS84 坐标。
+
+也可以把下面的样例保存为 `practice.geojson` 后导入。确认替换后，侧栏应显示一个名为「练习点」的点要素。
+
+```json
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "练习点" },
+      "geometry": { "type": "Point", "coordinates": [121.473, 31.232] }
+    }
+  ]
+}
+```
+
+[学习路线](docs/learning-path.md)
 
 ## 快速开始
 
