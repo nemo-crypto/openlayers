@@ -38,6 +38,12 @@ OpenLayers 10 + TypeScript Web GIS tutorial with offline maps, drawing, editing,
 
 [学习路线](docs/learning-path.md)
 
+### 对比合法点与越界坐标
+
+复制上面的 GeoJSON 示例，把副本的纬度改为 `100`。先导入原版，再尝试导入副本，出现错误提示后核对当前要素计数。
+
+合法点可以导入，非法纬度应报错，原有图层应保留。`npm test` 包含坐标和往返检查。 [查看相关代码或说明](tests/geojson.test.mjs)
+
 ## 快速开始
 
 Node.js 22.12+，推荐 Node 24。
